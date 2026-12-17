@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- recognize merchant-ended subscriptions in status displays. (#398)
+
+### Fixed
+
 - start a shared ledger-based interval preset control. (#397)
 
 ## [0.1.0] - 2024-01-01
