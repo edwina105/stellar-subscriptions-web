@@ -177,6 +177,8 @@ export function decodeSubscription(raw: Raw): Subscription {
     nextChargeLedger: toNumber(raw.next_charge_ledger),
     status: toNumber(raw.status) as SubStatus,
     planId: toNumber(raw.plan_id),
+    trialLedgers: toNumber(raw.trial_ledgers ?? 0),
+    expiresAt: raw.expires_at == null ? null : toNumber(raw.expires_at),
   };
 }
 
