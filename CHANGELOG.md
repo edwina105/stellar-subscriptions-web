@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- preserve plan description and subscriber counts. (#400)
+
+### Fixed
+
 - preserve trial and expiry fields when decoding subscriptions. (#399)
 
 ### Fixed

@@ -46,6 +46,8 @@ export interface Plan {
   defaultCap: bigint;
   active: boolean;
   createdAt: number;
+  description?: string | null;
+  subscriberCount?: number;
 }
 
 export interface RegistryStats {

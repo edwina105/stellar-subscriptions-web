@@ -193,6 +193,8 @@ export function decodePlan(raw: Raw): Plan {
     defaultCap: toBigInt(raw.default_cap),
     active: Boolean(raw.active),
     createdAt: toNumber(raw.created_at),
+    description: raw.description == null ? null : String(raw.description),
+    subscriberCount: toNumber(raw.subscriber_count ?? 0),
   };
 }
 
