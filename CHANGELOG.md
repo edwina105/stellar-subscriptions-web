@@ -9,19 +9,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- share token metadata reads and correct wallet imports. (#392)
+- collect and validate a nonempty UTF-8 plan name. (#388)
 
 ### Fixed
 
-- initialize and reset native token IDs for the active network. (#391)
+- copy actual plan links before recording share success. (#387)
 
 ### Fixed
 
-- send zero trial ledgers by default when subscribing. (#390)
+- replace the broken funding route with network-aware guidance. (#386)
 
 ### Fixed
 
-- send optional plan description in the contract call. (#389)
+- use wallet connecting state on the merchant dashboard. (#385)
+- bound billing days to the u32 ledger interval. (#396)
+
+### Fixed
+
+- reuse shared amount parsing and formatting. (#395)
+
+### Fixed
+
+- use the connected wallet as the merchant. (#394)
+
+### Fixed
+
+- map token validity flags into form errors. (#393)
 
 ## [0.1.0] - 2024-01-01
 

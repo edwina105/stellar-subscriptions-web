@@ -24,15 +24,13 @@ const DEFAULT_CHARGES = 12;
 const MAX_PERIOD_DAYS = Math.floor(0xffff_ffff / 17_280);
 
 export function CreatePlanForm({ onCreated }: CreatePlanFormProps) {
-  const { network } = useWallet();
   const [token, setToken] = useState<TokenSelection>({
-    tokenId: nativeTokenId(network),
+    tokenId: nativeTokenId,
     info: null,
     error: null,
   });
-  useEffect(() => {
-    setToken({ tokenId: nativeTokenId(network), info: null, error: null });
-  }, [network]);
+  const [name, setName] = useState('');
+  const nameBytes = new TextEncoder().encode(name.trim()).length;
   const [amountInput, setAmountInput] = useState('');
   const [chargesInput, setChargesInput] = useState(String(DEFAULT_CHARGES));
   const [periodInput, setPeriodInput] = useState('30');
@@ -87,6 +85,7 @@ export function CreatePlanForm({ onCreated }: CreatePlanFormProps) {
     defaultCap < amountPerPeriod;
 
   const canSubmit =
+    nameBytes > 0 && nameBytes <= 64 &&
     !tokenBlocked &&
     amountPerPeriod !== null &&
     amountPerPeriod > 0n &&
@@ -105,6 +104,10 @@ export function CreatePlanForm({ onCreated }: CreatePlanFormProps) {
     setFormError(null);
     reset();
 
+    if (nameBytes === 0 || nameBytes > 64) {
+      setFormError('Enter a plan name from 1 to 64 UTF-8 bytes.');
+      return;
+    }
     if (tokenBlocked) {
       setFormError(
         token.error ??
@@ -137,7 +140,7 @@ export function CreatePlanForm({ onCreated }: CreatePlanFormProps) {
     try {
       const result = await run((ctx) =>
         createPlan(ctx, {
-          name: '',
+          name: name.trim(),
           token: token.tokenId,
           amountPerPeriod,
           intervalLedgers: periodDays * 17280,
@@ -161,9 +164,12 @@ export function CreatePlanForm({ onCreated }: CreatePlanFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <label className="flex flex-col gap-2">Plan name
+        <input required value={name} onChange={(event) => setName(event.target.value)} aria-describedby="name-limit" className="rounded-md border px-3 py-2" />
+        <span id="name-limit" className="text-xs">{nameBytes}/64 UTF-8 bytes</span>
+      </label>
       <div className="flex flex-col gap-2">
         <TokenSelect
-          network={network}
           value={token.tokenId}
           onChange={(selection) =>
             setToken({
