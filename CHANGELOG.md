@@ -9,32 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- collect and validate a nonempty UTF-8 plan name. (#388)
+- start a cursor-driven active plan paging helper. (#412)
 
 ### Fixed
 
-- copy actual plan links before recording share success. (#387)
+- invalidate all three caches after confirmed transactions. (#411)
 
 ### Fixed
 
-- replace the broken funding route with network-aware guidance. (#386)
+- type plan prefetch networks with Network. (#410)
 
 ### Fixed
 
-- use wallet connecting state on the merchant dashboard. (#385)
-- bound billing days to the u32 ledger interval. (#396)
-
-### Fixed
-
-- reuse shared amount parsing and formatting. (#395)
-
-### Fixed
-
-- use the connected wallet as the merchant. (#394)
-
-### Fixed
-
-- map token validity flags into form errors. (#393)
+- pass string cache keys to the async read hook. (#409)
 
 ## [0.1.0] - 2024-01-01
 
